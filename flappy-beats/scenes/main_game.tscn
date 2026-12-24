@@ -4,36 +4,17 @@
 [ext_resource type="Script" uid="uid://bythvnc84terl" path="res://scripts/visualizer.gd" id="1_s3esy"]
 [ext_resource type="Script" uid="uid://chw0x7ehniv73" path="res://scripts/main_game.gd" id="1_ygxny"]
 [ext_resource type="Texture2D" uid="uid://shhrs48j0hmj" path="res://assets/bg.png" id="3_d2op2"]
-[ext_resource type="Texture2D" uid="uid://pb1kqx72yv16" path="res://assets/ground.png" id="3_ipu61"]
 [ext_resource type="PackedScene" uid="uid://bmmeleviqtpc" path="res://scenes/bird.tscn" id="4_ygxny"]
+[ext_resource type="Texture2D" uid="uid://rgtr3uvstk04" path="res://assets/TopPanel.png" id="6_wi4c7"]
+[ext_resource type="Texture2D" uid="uid://bvn0nrbnssag6" path="res://assets/BottomPanel.png" id="7_70vka"]
+[ext_resource type="FontFile" uid="uid://bht13xx0kxfgv" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="8_70vka"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70vka"]
+size = Vector2(864, 20)
 
 [node name="MainGame" type="Node2D" unique_id=522108545]
 script = ExtResource("1_ygxny")
-
-[node name="BG" type="Sprite2D" parent="." unique_id=907344786]
-position = Vector2(432, 384)
-texture = ExtResource("3_d2op2")
-
-[node name="Visualizer" type="Node2D" parent="." unique_id=408289544]
-unique_name_in_owner = true
-script = ExtResource("1_s3esy")
-
-[node name="Ground" type="Sprite2D" parent="." unique_id=601573696]
-unique_name_in_owner = true
-position = Vector2(864, 852)
-texture = ExtResource("3_ipu61")
-
-[node name="Bird" parent="." unique_id=171201850 instance=ExtResource("4_ygxny")]
-unique_name_in_owner = true
-
-[node name="ScoreLabel" type="Label" parent="." unique_id=294241472]
-unique_name_in_owner = true
-offset_left = 343.0
-offset_top = 850.0
-offset_right = 553.0
-offset_bottom = 984.0
-theme_override_font_sizes/font_size = 32
-text = "Score : "
+metadata/_edit_horizontal_guides_ = [936.0]
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1028084933]
 unique_name_in_owner = true
@@ -41,3 +22,66 @@ stream = ExtResource("1_72e8q")
 autoplay = true
 bus = &"Music"
 playback_type = 1
+
+[node name="World" type="Node2D" parent="." unique_id=2083264205]
+position = Vector2(0, 80)
+
+[node name="BG" type="Sprite2D" parent="World" unique_id=907344786]
+position = Vector2(432, 388)
+texture = ExtResource("3_d2op2")
+
+[node name="Visualizer" type="Node2D" parent="World" unique_id=408289544]
+unique_name_in_owner = true
+script = ExtResource("1_s3esy")
+
+[node name="Bird" parent="World" unique_id=171201850 instance=ExtResource("4_ygxny")]
+unique_name_in_owner = true
+
+[node name="TopPanel" type="TextureRect" parent="." unique_id=2122939163]
+custom_minimum_size = Vector2(20, 2)
+offset_right = 864.0
+offset_bottom = 84.0
+texture = ExtResource("6_wi4c7")
+
+[node name="BottomPanel" type="TextureRect" parent="." unique_id=766725795]
+custom_minimum_size = Vector2(20, 2)
+offset_top = 852.0
+offset_right = 864.0
+offset_bottom = 936.0
+texture = ExtResource("7_70vka")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=876126333]
+offset_left = 7.0
+offset_top = 16.0
+offset_right = 858.0
+offset_bottom = 68.0
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1741185595]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_70vka")
+theme_override_font_sizes/font_size = 32
+text = "FLAPPY_BEATS"
+
+[node name="Label2" type="Label" parent="HBoxContainer" unique_id=1093879942]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_70vka")
+theme_override_font_sizes/font_size = 18
+text = "by  iboo"
+
+[node name="ScoreLabel" type="Label" parent="HBoxContainer" unique_id=294241472]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("8_70vka")
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 2
+
+[node name="BottomPanelArea" type="Area2D" parent="." unique_id=191884085]
+visible = false
+
+[node name="BottomPanelAreaCollision" type="CollisionShape2D" parent="BottomPanelArea" unique_id=408711685]
+position = Vector2(432, 862)
+shape = SubResource("RectangleShape2D_70vka")
+
+[connection signal="body_entered" from="BottomPanelArea" to="." method="_on_bottom_panel_area_body_entered"]

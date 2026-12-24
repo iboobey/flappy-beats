@@ -51,4 +51,13 @@ func _draw() -> void:
 	
 	
 	for bar in bars():
-		draw_rect(bar, Color.from_hsv(base_color + bar.size.y / 2000, 0.85, 1))
+		var color : Color = Color.from_hsv(base_color + bar.size.y / 2000, 0.85, 1)
+		for size in [7, 5, 3]:
+			draw_rect(bar.grow(size), Color(color, 0.45))
+		
+		draw_rect(bar, color)
+		var tip_y = bar.end.y - 5 if bar.position.y == 0 else bar.position.y
+		var tip : Rect2 = Rect2(bar.position.x, tip_y, bar.size.x, 5)
+		
+		for size in [4, 2, 1]:
+			draw_rect(tip.grow(size), Color(1, 1, 1, 0.2))

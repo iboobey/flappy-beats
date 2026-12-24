@@ -1,0 +1,46 @@
+[gd_resource type="Theme" format=3 uid="uid://b68a0b5e4l6ev"]
+
+[ext_resource type="FontFile" uid="uid://bht13xx0kxfgv" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="1_0mrru"]
+[ext_resource type="Texture2D" uid="uid://nny7qnsj0ln5" path="res://assets/Button_Hover.svg" id="1_rqd0k"]
+[ext_resource type="Texture2D" uid="uid://cyuwk73q86f6g" path="res://assets/Button_Normal.svg" id="2_0mrru"]
+[ext_resource type="Texture2D" uid="uid://bljms8sylk6fl" path="res://assets/Button_Pressed.svg" id="3_wbk36"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_75sr4"]
+texture = ExtResource("1_rqd0k")
+texture_margin_left = 26.510092
+texture_margin_top = 27.561394
+texture_margin_right = 26.88789
+texture_margin_bottom = 44.980247
+region_rect = Rect2(0, 0, 180, 105)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lvici"]
+texture = ExtResource("1_rqd0k")
+texture_margin_left = 25.378016
+texture_margin_top = 24.631603
+texture_margin_right = 25.75122
+texture_margin_bottom = 45.90435
+region_rect = Rect2(0, 0, 180, 105)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sdkal"]
+texture = ExtResource("2_0mrru")
+texture_margin_left = 25.75122
+texture_margin_top = 25.004808
+texture_margin_right = 25.004808
+texture_margin_bottom = 43.29191
+region_rect = Rect2(0, 0, 180, 105)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rqd0k"]
+texture = ExtResource("3_wbk36")
+texture_margin_left = 31.349312
+texture_margin_top = 29.483282
+texture_margin_right = 26.124428
+texture_margin_bottom = 32.46893
+region_rect = Rect2(0, 0, 180, 95)
+
+[resource]
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("1_0mrru")
+Button/styles/focus = SubResource("StyleBoxTexture_75sr4")
+Button/styles/hover = SubResource("StyleBoxTexture_lvici")
+Button/styles/normal = SubResource("StyleBoxTexture_sdkal")
+Button/styles/pressed = SubResource("StyleBoxTexture_rqd0k")

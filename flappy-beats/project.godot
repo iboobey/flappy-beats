@@ -11,13 +11,18 @@ config_version=5
 [application]
 
 config/name="Flappy Beats"
-run/main_scene="uid://dml7354oc3t5x"
+run/main_scene="uid://nm76l4qhvqjc"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [audio]
 
 buses/default_bus_layout="uid://usrbunwngbky"
+
+[autoload]
+
+Scoreboard="*uid://dhy5nxbhxe40"
+Music="*uid://crrpgvwybbup5"
 
 [display]
 

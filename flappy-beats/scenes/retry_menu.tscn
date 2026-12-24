@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b1lr02ou8lj45"]
+
+[ext_resource type="Texture2D" uid="uid://cdb00g1i8ks0v" path="res://assets/MenuBG.png" id="1_1elsa"]
+[ext_resource type="Script" uid="uid://ylfnr5y3cjt0" path="res://scenes/retry_menu.gd" id="1_fdxy8"]
+[ext_resource type="Theme" uid="uid://b68a0b5e4l6ev" path="res://assets/menu.tres" id="3_fdxy8"]
+[ext_resource type="FontFile" uid="uid://bht13xx0kxfgv" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="8_xgov6"]
+
+[node name="RetryMenu" type="Node2D" unique_id=306089044]
+script = ExtResource("1_fdxy8")
+
+[node name="MenuBg" type="Sprite2D" parent="." unique_id=1351756057]
+position = Vector2(432, 468)
+texture = ExtResource("1_1elsa")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=969942659]
+offset_right = 864.0
+offset_bottom = 331.0
+
+[node name="Title" type="Label" parent="MarginContainer" unique_id=627120474]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_xgov6")
+theme_override_font_sizes/font_size = 88
+text = "-FLAPPY-
+-BEATS-"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=196296560]
+offset_top = 43.0
+offset_right = 864.0
+offset_bottom = 632.0
+
+[node name="Score" type="Label" parent="MarginContainer2" unique_id=1935464411]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_xgov6")
+theme_override_font_sizes/font_size = 48
+text = "High Score : 000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=997789006]
+offset_top = 408.0
+offset_right = 864.0
+offset_bottom = 781.0
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 300
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3" unique_id=313040407]
+layout_mode = 2
+theme_override_constants/separation = 42
+
+[node name="Retry" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=1059465726]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_fdxy8")
+text = "RETRY"
+
+[node name="Quit" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=365954201]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_fdxy8")
+text = "QUIT"
+
+[connection signal="pressed" from="MarginContainer3/VBoxContainer/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="MarginContainer3/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
