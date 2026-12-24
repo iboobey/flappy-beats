@@ -52,21 +52,22 @@ theme_override_constants/separation = 42
 
 [node name="Retry" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=1059465726]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(360, -1)
+custom_maximum_size = Vector2(380, -1)
 layout_mode = 2
 theme = ExtResource("3_fdxy8")
 text = "RETRY"
 
 [node name="MusicButton" parent="MarginContainer3/VBoxContainer" unique_id=863801182 instance=ExtResource("5_0px8m")]
-custom_maximum_size = Vector2(360, -1)
+custom_maximum_size = Vector2(380, -1)
 layout_mode = 2
 
-[node name="Quit" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=365954201]
+[node name="Menu" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=365954201]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(360, -1)
+custom_maximum_size = Vector2(380, -1)
 layout_mode = 2
 theme = ExtResource("3_fdxy8")
-text = "QUIT"
+text = "RETURN TO MENU
+"
 
 [connection signal="pressed" from="MarginContainer3/VBoxContainer/Retry" to="." method="_on_retry_pressed"]
-[connection signal="pressed" from="MarginContainer3/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MarginContainer3/VBoxContainer/Menu" to="." method="_on_menu_pressed"]
