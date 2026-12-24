@@ -1,8 +1,10 @@
 extends Node2D
 
-const BARS : int = 24
+const BARS : int = 36
+const MIN_GAP : float = 280.0
 
 var heights : Array = []
+var jitter : Dictionary = {}
 var offset : float = 0.0
 
 var peaks : Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
@@ -19,8 +21,8 @@ func _ready() -> void:
 func bars():
 	var bar_list : Array = []
 	for i in BARS:
-		var x : float = fposmod(i * 36 - offset + 36, 864.0) - 34
-		var h : float = heights[i % 12]
+		var x : float = fposmod(i * 36 - offset + 36, BARS * 36.0) - 34
+		var h : float = min(heights[i % 12], (768 - MIN_GAP) / 2)
 		
 		bar_list.append(Rect2(x, 0, 32, h))
 		bar_list.append(Rect2(x, 768 - h, 32, h))
@@ -35,7 +37,9 @@ func _process(delta: float) -> void:
 		
 		var target := lerpf(160 if high else 70, 260 if high else 200, volume / peaks[i])
 		
-		heights[i] = move_toward(heights[i], target, 300 * delta)
+		if randf() < delta:
+			jitter[i] = randf_range(-30, 30)
+		heights[i] = move_toward(heights[i], target + jitter.get(i, 0.0), 300 * delta)
 		queue_redraw()
 
 
