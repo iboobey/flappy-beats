@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ci0i2l2tolv1t" path="res://scenes/menu.gd" id="1_mhnvy"]
 [ext_resource type="FontFile" uid="uid://bht13xx0kxfgv" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="2_mhnvy"]
 [ext_resource type="Theme" uid="uid://b68a0b5e4l6ev" path="res://assets/menu.tres" id="3_4ytvr"]
+[ext_resource type="PackedScene" uid="uid://rs6watfqwabj" path="res://scenes/music_button.tscn" id="5_4ytvr"]
 
 [node name="Menu" type="Node2D" unique_id=306089044]
 script = ExtResource("1_mhnvy")
@@ -42,10 +43,8 @@ layout_mode = 2
 theme = ExtResource("3_4ytvr")
 text = "PLAY"
 
-[node name="Upload" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=575275149]
+[node name="MusicButton" parent="MarginContainer3/VBoxContainer" unique_id=863801182 instance=ExtResource("5_4ytvr")]
 layout_mode = 2
-theme = ExtResource("3_4ytvr")
-text = "UPLOAD AUDIO"
 
 [node name="Quit" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=293486399]
 unique_name_in_owner = true

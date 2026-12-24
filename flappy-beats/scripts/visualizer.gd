@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var music := %MusicPlayer
+	var music := Music
 	var progress : float = music.get_playback_position() / music.stream.get_length()
 	
 	var base_color : float = 0.25 + 0.5 * sin(TAU * progress)

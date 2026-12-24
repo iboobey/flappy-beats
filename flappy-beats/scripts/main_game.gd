@@ -2,8 +2,8 @@ extends Node2D
 
 var distance : float = 0.0
 var SCROLL_SPEED : int = 180
+var score : int = 0
 
-var score
 
 
 func _process(delta: float) -> void:
@@ -22,17 +22,16 @@ func _process(delta: float) -> void:
 	if %Visualizer.bars().any(func(bar): return hitbox.intersects(bar)):
 		%Bird.falling = true
 		%Bird.flying = false
-		%MusicPlayer.stop()
+		Music.stop()
+		set_process_unhandled_input(false)
 
 
-func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed("flap"):
-		return
-	if not %Bird.falling:
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("flap"):
+		if not Music.playing:
+			Music.play()
 		%Bird.flying = true
 		%Bird.flap()
-	elif %Bird.position.y > 936:
-		get_tree().reload_current_scene()
 
 
 func _on_bottom_panel_area_body_entered(body: Node2D) -> void:
@@ -42,5 +41,5 @@ func _on_bottom_panel_area_body_entered(body: Node2D) -> void:
 			Scoreboard.high_score = score
 		
 		await get_tree().create_timer(0.45).timeout
-		await get_tree().process_frame
+		
 		get_tree().change_scene_to_file("res://scenes/retry_menu.tscn")

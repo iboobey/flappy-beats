@@ -1,3 +1,9 @@
 [gd_scene format=3 uid="uid://rs6watfqwabj"]
 
-[node name="MusicButton" type="Node2D" unique_id=248364819]
+[ext_resource type="Theme" uid="uid://b68a0b5e4l6ev" path="res://assets/menu.tres" id="1_f1qrw"]
+[ext_resource type="Script" uid="uid://ckse4vd12cgxx" path="res://scenes/music_button.gd" id="1_wgvpo"]
+
+[node name="MusicButton" type="Button" unique_id=863801182]
+theme = ExtResource("1_f1qrw")
+text = "UPLOAD AUDIO"
+script = ExtResource("1_wgvpo")

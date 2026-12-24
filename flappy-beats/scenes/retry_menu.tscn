@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cdb00g1i8ks0v" path="res://assets/MenuBG.png" id="1_1elsa"]
 [ext_resource type="Script" uid="uid://ylfnr5y3cjt0" path="res://scenes/retry_menu.gd" id="1_fdxy8"]
 [ext_resource type="Theme" uid="uid://b68a0b5e4l6ev" path="res://assets/menu.tres" id="3_fdxy8"]
+[ext_resource type="PackedScene" uid="uid://rs6watfqwabj" path="res://scenes/music_button.tscn" id="5_0px8m"]
 [ext_resource type="FontFile" uid="uid://bht13xx0kxfgv" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="8_xgov6"]
 
 [node name="RetryMenu" type="Node2D" unique_id=306089044]
@@ -41,23 +42,28 @@ vertical_alignment = 1
 [node name="MarginContainer3" type="MarginContainer" parent="." unique_id=997789006]
 offset_top = 408.0
 offset_right = 864.0
-offset_bottom = 781.0
-theme_override_constants/margin_left = 300
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 300
+offset_bottom = 852.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer3" unique_id=313040407]
 layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 4
 theme_override_constants/separation = 42
 
 [node name="Retry" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=1059465726]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(360, -1)
 layout_mode = 2
 theme = ExtResource("3_fdxy8")
 text = "RETRY"
 
+[node name="MusicButton" parent="MarginContainer3/VBoxContainer" unique_id=863801182 instance=ExtResource("5_0px8m")]
+custom_maximum_size = Vector2(360, -1)
+layout_mode = 2
+
 [node name="Quit" type="Button" parent="MarginContainer3/VBoxContainer" unique_id=365954201]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(360, -1)
 layout_mode = 2
 theme = ExtResource("3_fdxy8")
 text = "QUIT"
