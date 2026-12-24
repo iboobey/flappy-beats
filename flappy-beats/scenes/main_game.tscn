@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dml7354oc3t5x"]
+
+[ext_resource type="AudioStream" uid="uid://mto6hp4t5y8h" path="res://music/Tetris_Theme.ogg" id="1_72e8q"]
+[ext_resource type="Script" uid="uid://bythvnc84terl" path="res://scripts/visualizer.gd" id="1_s3esy"]
+
+[node name="MainGame" type="Node2D" unique_id=522108545]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1028084933]
+unique_name_in_owner = true
+stream = ExtResource("1_72e8q")
+autoplay = true
+bus = &"Music"
+playback_type = 1
+
+[node name="Visualizer" type="Node2D" parent="." unique_id=408289544]
+script = ExtResource("1_s3esy")
