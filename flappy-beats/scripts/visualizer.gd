@@ -1,39 +1,50 @@
 extends Node2D
 
 const BARS : int = 24
-const MAX_HEIGHT : float = 180
-const FLOOR_Y : float = 768
-const WIDTH : float = 864.0
 
-var levels : Array = []
-var spectrum : AudioEffectSpectrumAnalyzerInstance
+var heights : Array = []
+var offset : float = 0.0
+
+var peaks : Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+@onready var spectrum : AudioEffectSpectrumAnalyzerInstance = AudioServer.get_bus_effect_instance(AudioServer.get_bus_index("Music"), 0)
 
 
 func _ready() -> void:
-	levels.resize(BARS)
-	levels.fill(0.0)
-	spectrum = AudioServer.get_bus_effect_instance(AudioServer.get_bus_index("Music"), 0)
+	assert(spectrum != null, "SpectrumAnalyzer is not assigned to the bus!!!!!!")
+	heights.resize(BARS)
+	heights.fill(0.0)
+
+
+func bars():
+	var bar_list : Array = []
+	for i in 24:
+		var x : float = fposmod(i * 36 - offset + 36, 864.0) - 34
+		var h : float = heights[i % 12]
+		
+		bar_list.append(Rect2(x, 0, 32, h))
+		bar_list.append(Rect2(x, 768 - h, 32, h))
+	return bar_list
 
 
 func _process(delta: float) -> void:
-	
-	var low : float = 40.0
-	for i in BARS:
-		var high : float = 40.0 * pow(10_000.0 / 40.0, float(i + 1) / BARS)
-		var volume : float = spectrum.get_magnitude_for_frequency_range(low, high).length()
-		var target : float = clampf((linear_to_db(volume) + 60.0) / 60.0, 0.0, 1.0)
+	for i in 12:
+		var high := i >= 9
+		var volume = spectrum.get_magnitude_for_frequency_range(40 * pow(275, i / 12.0), pow(275, (i + 1) / 12.0)).length()
+		peaks[i] = maxf(volume, maxf(peaks[i] * exp(-0.5 * delta), 0.0001))
 		
-		levels[i] = lerp(levels[i], target, 1.0 - exp(-12.0 * delta))
+		var target := lerpf(160 if high else 70, 260 if high else 200, volume / peaks[i])
 		
-		low = high
+		heights[i] = move_toward(heights[i], target, 300 * delta)
 		queue_redraw()
 
 
 func _draw() -> void:
-	var w : float = WIDTH / BARS
-	for i in BARS:
-		var height : float = 20.0 + levels[i] * (MAX_HEIGHT - 18.0)
-		var color : Color =  Color.from_hsv(float(i) / BARS, 0.75, 1.0, 1.0)
-		
-		draw_rect(Rect2(i * w + 2, 0, w - 4, height), color)
-		draw_rect(Rect2(i * w + 2, FLOOR_Y - height, w - 4, height), color)
+	var music := %MusicPlayer
+	var progress : float = music.get_playback_position() / music.stream.get_length()
+	
+	var base_color : float = 0.25 + 0.5 * sin(TAU * progress)
+	
+	
+	for bar in bars():
+		draw_rect(bar, Color.from_hsv(base_color + bar.size.y / 2000, 0.85, 1))
