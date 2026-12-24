@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func bars():
 	var bar_list : Array = []
-	for i in 24:
+	for i in BARS:
 		var x : float = fposmod(i * 36 - offset + 36, 864.0) - 34
 		var h : float = heights[i % 12]
 		
@@ -30,7 +30,7 @@ func bars():
 func _process(delta: float) -> void:
 	for i in 12:
 		var high := i >= 9
-		var volume = spectrum.get_magnitude_for_frequency_range(40 * pow(275, i / 12.0), pow(275, (i + 1) / 12.0)).length()
+		var volume = spectrum.get_magnitude_for_frequency_range(40 * pow(275, i / 12.0), 40 * pow(275, (i + 1) / 12.0)).length()
 		peaks[i] = maxf(volume, maxf(peaks[i] * exp(-0.5 * delta), 0.0001))
 		
 		var target := lerpf(160 if high else 70, 260 if high else 200, volume / peaks[i])
